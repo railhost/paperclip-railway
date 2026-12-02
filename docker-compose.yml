@@ -1,0 +1,41 @@
+# Local copy of the Railway setup: Paperclip plus Postgres, each with a volume.
+# Used by scripts/smoke-test.sh. The values below are for local testing only.
+name: paperclip-smoke
+
+services:
+  postgres:
+    image: ghcr.io/railwayapp-templates/postgres-ssl:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: smoke-postgres-password
+      POSTGRES_DB: railway
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "railway"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  paperclip:
+    build: .
+    image: paperclip-smoke:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${SMOKE_PORT:-39400}:8080"
+    environment:
+      DATABASE_URL: postgresql://postgres:smoke-postgres-password@postgres:5432/railway
+      ADMIN_EMAIL: ${SMOKE_ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${SMOKE_ADMIN_PASSWORD:-smoke-admin-password}
+      BETTER_AUTH_SECRET: ${SMOKE_AUTH_SECRET:-smoke-auth-secret-at-least-32-characters-long}
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ${SMOKE_SIGNING_SECRET:-smoke-signing-secret-at-least-32-characters}
+      PAPERCLIP_PUBLIC_URL: http://localhost:${SMOKE_PORT:-39400}
+    volumes:
+      - data:/paperclip
+
+volumes:
+  postgres:
+  data:

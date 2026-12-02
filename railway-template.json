@@ -1,0 +1,139 @@
+{
+  "name": "Paperclip | Run Teams of AI Agents (Claude Code, Codex)",
+  "description": "Run an AI agent company: org chart, goals, budgets. Claude Code and Codex",
+  "category": "AI/ML",
+  "icon": "https://raw.githubusercontent.com/paperclipai/paperclip/c0f132898d2a2677312d8c72096187b27a3d9a38/ui/public/apple-touch-icon.png",
+  "services": {
+    "c7779568-7fe2-4bfd-bc5a-12ee72d98b6d": {
+      "name": "Paperclip",
+      "source": {
+        "repo": "railhost/paperclip-railway",
+        "branch": "main"
+      },
+      "deploy": {
+        "healthcheckPath": "/api/health"
+      },
+      "variables": {
+        "ADMIN_EMAIL": {
+          "defaultValue": "",
+          "description": "Email for the first admin. Paperclip creates this user on the first boot, so nobody else can claim the instance.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24)}}",
+          "description": "Password for the first admin. Keep it: changing this variable later does not change the login.",
+          "isOptional": false
+        },
+        "BETTER_AUTH_SECRET": {
+          "defaultValue": "${{secret(64)}}",
+          "description": "Signs login sessions. Changing it signs everyone out.",
+          "isOptional": false
+        },
+        "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET": {
+          "defaultValue": "${{secret(64)}}",
+          "description": "Signs tool actions that wait for approval. Change it only when no approvals are pending.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "${{Postgres.DATABASE_URL}}",
+          "description": "Postgres on the private network.",
+          "isOptional": false
+        },
+        "PAPERCLIP_PUBLIC_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "The URL you open Paperclip at. Paperclip refuses other hostnames, so change it if you add your own domain.",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        }
+      },
+      "volumeMounts": {
+        "c7779568-7fe2-4bfd-bc5a-12ee72d98b6d": {
+          "mountPath": "/paperclip"
+        }
+      }
+    },
+    "9a73da02-7c31-49cc-bb7c-068d9d7324ee": {
+      "name": "Postgres",
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:18"
+      },
+      "deploy": {
+        "requiredMountPath": "/var/lib/postgresql/data"
+      },
+      "variables": {
+        "PGDATA": {
+          "isOptional": false,
+          "description": "Location where the database will be initialized",
+          "defaultValue": "/var/lib/postgresql/data/pgdata"
+        },
+        "PGHOST": {
+          "isOptional": false,
+          "description": "Railway Private Domain Name.",
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}"
+        },
+        "PGPORT": {
+          "isOptional": false,
+          "description": "Port to connect to Postgres.",
+          "defaultValue": "5432"
+        },
+        "PGUSER": {
+          "isOptional": false,
+          "description": "Required variable for Data panel",
+          "defaultValue": "${{ POSTGRES_USER }}"
+        },
+        "PGDATABASE": {
+          "isOptional": false,
+          "description": "Required variable for the data panel.",
+          "defaultValue": "${{POSTGRES_DB}}"
+        },
+        "PGPASSWORD": {
+          "isOptional": false,
+          "description": "Required variable for Data panel",
+          "defaultValue": "${{POSTGRES_PASSWORD}}"
+        },
+        "POSTGRES_DB": {
+          "isOptional": false,
+          "description": "Default database created when image is started.",
+          "defaultValue": "railway"
+        },
+        "DATABASE_URL": {
+          "isOptional": false,
+          "description": "URL to connect to Postgres database.",
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}"
+        },
+        "POSTGRES_USER": {
+          "isOptional": false,
+          "description": "User to connect to Postgres DB",
+          "defaultValue": "postgres"
+        },
+        "SSL_CERT_DAYS": {
+          "isOptional": true,
+          "description": "SSL certificate expiry in days.",
+          "defaultValue": "820"
+        },
+        "POSTGRES_PASSWORD": {
+          "isOptional": false,
+          "description": "Password to connect to DB",
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") }}"
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "isOptional": false,
+          "description": "Allow Postgres to cleanly shut down",
+          "defaultValue": "60"
+        }
+      },
+      "volumeMounts": {
+        "9a73da02-7c31-49cc-bb7c-068d9d7324ee": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    }
+  }
+}
