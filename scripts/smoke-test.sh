@@ -56,7 +56,7 @@ api() {
 sign_in() { api "$1" POST /api/auth/sign-in/email "{\"email\":\"$2\",\"password\":\"$3\"}"; }
 server_user() {
   compose exec -T paperclip sh -c \
-    'for p in /proc/[0-9]*; do grep -qa dist-runtime "$p/cmdline" 2>/dev/null && stat -c %U "$p" && break; done'
+    'for p in /proc/[0-9]*; do [ "$(cat "$p/comm" 2>/dev/null)" = node ] && grep -qa dist-runtime "$p/cmdline" && stat -c %U "$p" && break; done'
 }
 
 ADMIN="$WORK/admin.jar"

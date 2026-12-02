@@ -24,9 +24,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    # Same port inside and out: Paperclip rewrites a localhost public URL to its
+    # own listen port, and sign-in checks the browser's Origin against it.
     ports:
-      - "${SMOKE_PORT:-39400}:8080"
+      - "${SMOKE_PORT:-39400}:${SMOKE_PORT:-39400}"
     environment:
+      PORT: ${SMOKE_PORT:-39400}
       DATABASE_URL: postgresql://postgres:smoke-postgres-password@postgres:5432/railway
       ADMIN_EMAIL: ${SMOKE_ADMIN_EMAIL:-admin@example.com}
       ADMIN_PASSWORD: ${SMOKE_ADMIN_PASSWORD:-smoke-admin-password}
