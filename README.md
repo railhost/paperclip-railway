@@ -2,7 +2,7 @@
 
 Run [Paperclip](https://github.com/paperclipai/paperclip) on Railway: one dashboard to run a team of AI agents, with an org chart, goals, budgets and approvals. Hire Claude Code, Codex, Gemini CLI or OpenCode agents, give them goals, and track their work and costs. It is an open-source alternative to CrewAI-style agent frameworks, with Postgres included.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kXE217?utm_medium=integration&utm_source=template&utm_campaign=paperclip)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paperclip-or-run-teams-of-ai-agents-clau?utm_medium=integration&utm_source=template&utm_campaign=paperclip)
 
 ## What you get
 
