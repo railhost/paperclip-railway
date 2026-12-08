@@ -7,7 +7,7 @@
 # ADMIN_EMAIL and ADMIN_PASSWORD, so nobody can claim a fresh instance from the
 # browser. Then Paperclip's own entrypoint fixes volume ownership and starts the
 # server as the unprivileged node user.
-ARG PAPERCLIP_VERSION=2026.1202.0
+ARG PAPERCLIP_VERSION=2026.1207.0
 FROM ghcr.io/paperclipai/paperclip:${PAPERCLIP_VERSION}
 ARG PAPERCLIP_VERSION
 
